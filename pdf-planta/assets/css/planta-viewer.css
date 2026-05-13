@@ -1,0 +1,266 @@
+:root {
+    --bg: #f3f6f8;
+    --panel: #ffffff;
+    --line: #d9e0e7;
+    --text: #1f2933;
+    --muted: #607080;
+    --blue: #2563eb;
+    --green: #16803c;
+    --orange: #d97706;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.planta-app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 58px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+
+.upload-form {
+    display: contents;
+}
+
+.btn,
+.field-inline select,
+.stack-field input,
+.stack-field select {
+    height: 36px;
+    border: 1px solid #c9d3dc;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn:hover {
+    border-color: #94a3b8;
+}
+
+.btn.active {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: #eff6ff;
+}
+
+.btn.primary {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.btn.success {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+}
+
+.field-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.field-inline select {
+    min-width: 90px;
+    padding: 0 8px;
+}
+
+.stack-field {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stack-field input,
+.stack-field select {
+    width: 100%;
+    padding: 0 8px;
+}
+
+.workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+}
+
+.viewer-wrap {
+    position: relative;
+    overflow: auto;
+    background: #e7edf2;
+}
+
+.canvas-stage {
+    position: relative;
+    width: max-content;
+    height: max-content;
+    min-width: 100%;
+    min-height: 100%;
+    transform-origin: 0 0;
+}
+
+#pdfCanvas,
+#overlaySvg {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#pdfCanvas {
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.18);
+}
+
+#overlaySvg {
+    overflow: visible;
+    cursor: crosshair;
+}
+
+.empty-state {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.side-panel {
+    overflow: auto;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    padding: 16px;
+}
+
+.side-panel section + section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.side-panel h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.side-panel p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.side-panel p + p {
+    margin-top: 6px;
+}
+
+.small-note {
+    font-size: 12px;
+}
+
+.data-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.data-list li {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 13px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+}
+
+.measurement-line {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.saved-line {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.flow-line {
+    fill: none;
+    stroke: #0f766e;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.saved-flow-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.point {
+    fill: #fff;
+    stroke: var(--orange);
+    stroke-width: 2;
+}
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(480px, 1fr) auto;
+    }
+
+    .side-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+}
